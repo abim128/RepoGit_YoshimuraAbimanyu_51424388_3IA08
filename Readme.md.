@@ -1,0 +1,40 @@
+# WEBSITE IKKF – IKAN JAGOAN
+
+## Deskripsi
+IKKF merupakan website penjualan bibit ikan yang menyediakan informasi produk, harga, pemesanan, kontak, serta ulasan pelanggan.
+
+## Fitur Website
+- Halaman Beranda
+- Halaman Tentang
+- Daftar Menu dan Harga Ikan
+- Formulir Pemesanan
+- Halaman Kontak
+- Rating dan Ulasan Pelanggan
+
+## Teknologi
+- HTML
+- CSS
+- JavaScript
+- PHP
+- MySQL
+- XAMPP
+
+## Database
+Nama database: `db_ikkf`
+
+Tabel:
+- pesanan
+- pesan_kontak
+- ulasan
+
+## Cara Menjalankan
+1. Pindahkan folder project ke `htdocs`.
+2. Jalankan Apache dan MySQL melalui XAMPP.
+3. Import `database.sql` melalui phpMyAdmin.
+4. Buka `http://localhost/ikkf_xampp/index.html`.
+
+## Pengembang
+Rafael Ginta Sembiring
+51424106
+Yoshimura Abimanyu
+51424388
