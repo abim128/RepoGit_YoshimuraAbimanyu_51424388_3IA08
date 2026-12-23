@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak - IKKF Ikan Jagoan</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f0ff;
+            color: #333;
+        }
+
+        /* HEADER */
+        header {
+            text-align: center;
+            background-color: #6a1b9a;
+            color: white;
+            padding: 20px;
+        }
+
+        header img {
+            width: 220px;
+            max-width: 100%;
+        }
+
+        header h2 {
+            color: white;
+            margin: 15px 0;
+        }
+
+        nav {
+            margin-top: 15px;
+        }
+
+        nav a {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 12px;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            background-color: #9c4dcc;
+        }
+
+        hr {
+            border: none;
+            height: 4px;
+            background-color: #ce93d8;
+            margin: 0;
+        }
+
+        /* KONTEN KONTAK */
+        main {
+            padding: 35px 15px;
+        }
+
+        .kontak-container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .judul {
+            text-align: center;
+            color: #6a1b9a;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .deskripsi {
+            text-align: center;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .kontak-wrapper {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .kontak-info,
+        .kontak-form {
+            flex: 1;
+            min-width: 280px;
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px #00000020;
+        }
+
+        .kontak-info h3,
+        .kontak-form h3 {
+            color: #6a1b9a;
+            margin-top: 0;
+        }
+
+        .info-item {
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+
+        .info-item strong {
+            color: #6a1b9a;
+        }
+
+        .info-item a {
+            color: #6a1b9a;
+            text-decoration: none;
+        }
+
+        .info-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* FORM KONTAK */
+        .kontak-form label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        .kontak-form input,
+        .kontak-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 16px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        .kontak-form input:focus,
+        .kontak-form textarea:focus {
+            outline: none;
+            border-color: #6a1b9a;
+            box-shadow: 0 0 5px #ce93d8;
+        }
+
+        .kontak-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-kirim {
+            display: inline-block;
+            width: 100%;
+            padding: 13px;
+            background-color: #6a1b9a;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-kirim:hover {
+            background-color: #9c4dcc;
+        }
+
+        .btn-wa {
+            display: inline-block;
+            background-color: #25d366;
+            color: white !important;
+            padding: 12px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .btn-wa:hover {
+            background-color: #1da851;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #6a1b9a;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 30px;
+        }
+
+        footer h3 {
+            margin-top: 0;
+        }
+
+        footer p {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        footer a {
+            color: #f3e5f5;
+            text-decoration: none;
+            margin: 0 6px;
+        }
+
+        footer a:hover {
+            color: #ffeb3b;
+            text-decoration: underline;
+        }
+
+        .copyright {
+            border-top: 1px solid #b388c7;
+            margin-top: 18px;
+            padding-top: 12px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav a {
+                padding: 8px;
+                font-size: 13px;
+            }
+
+            .judul {
+                font-size: 25px;
+            }
+
+            .kontak-info,
+            .kontak-form {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <img src="img/Purple IKKF Orbit Logo.png" alt="Logo IKKF">
+
+        <h2>BUTUH IKAN HUBUNGI IKKF</h2>
+
+        <nav>
+            <a href="index.html">BERANDA</a>
+            <a href="tentang.html">TENTANG</a>
+            <a href="menu.html">MENU</a>
+            <a href="pesan.html">PESAN</a>
+            <a href="kontak.html">KONTAK</a>
+            <a href="ulasan.html">ULASAN</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <!-- KONTEN UTAMA -->
+    <main>
+        <div class="kontak-container">
+
+            <h1 class="judul">HUBUNGI KAMI</h1>
+
+            <p class="deskripsi">
+                Ada pertanyaan atau ingin memesan bibit ikan?
+                Hubungi IKKF - Ikan Jagoan melalui informasi di bawah ini.
+            </p>
+
+            <div class="kontak-wrapper">
+
+                <!-- INFORMASI KONTAK -->
+                <section class="kontak-info">
+                    <h3>Informasi Kontak</h3>
+
+                    <div class="info-item">
+                        <strong>Nama Usaha</strong>
+                        <p>IKKF - Ikan Jagoan</p>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Produk</strong>
+                        <p>Bibit ikan mas, patin, dan lele berkualitas.</p>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Alamat</strong>
+                        <p>Silakan isi alamat usaha IKKF.</p>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Email</strong>
+                        <p>Silakan isi email usaha IKKF.</p>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>WhatsApp</strong>
+                        <p>Hubungi kami untuk informasi harga dan pemesanan.</p>
+
+                        <!-- GANTI NOMOR DENGAN NOMOR WHATSAPP USAHA -->
+                        <a class="btn-wa"
+                           href="https://wa.me/6281234567890"
+                           target="_blank"
+                           rel="noopener">
+                            Chat WhatsApp
+                        </a>
+                    </div>
+                </section>
+
+                <!-- FORM PESAN -->
+                <section class="kontak-form">
+                    <h3>Kirim Pesan</h3>
+
+                    <form id="formKontak">
+                        <label for="nama">Nama Lengkap</label>
+                        <input
+                            type="text"
+                            id="nama"
+                            name="nama"
+                            placeholder="Masukkan nama kamu"
+                            required>
+
+                        <label for="email">Email</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Masukkan email kamu"
+                            required>
+
+                        <label for="pesan">Pesan</label>
+                        <textarea
+                            id="pesan"
+                            name="pesan"
+                            placeholder="Tuliskan pesan kamu..."
+                            required></textarea>
+
+                        <button type="submit" class="btn-kirim">
+                            Kirim Pesan via WhatsApp
+                        </button>
+                    </form>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>IKKF - IKAN JAGOAN</h3>
+
+        <p>Butuh ikan? Hubungi IKKF!</p>
+        <p>Menyediakan bibit ikan mas, patin, dan lele berkualitas.</p>
+
+        <p>
+            <a href="index.html">Beranda</a> |
+            <a href="tentang.html">Tentang</a> |
+            <a href="menu.html">Menu</a> |
+            <a href="pesan.html">Pesan</a> |
+            <a href="kontak.html">Kontak</a>
+        </p>
+
+        <div class="copyright">
+            <p>&copy; 2026 IKKF - Ikan Jagoan. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FORM KONTAK -->
+    <script>
+        document.getElementById("formKontak").addEventListener("submit", async function(event) {
+            event.preventDefault();
+            const data = {
+                nama: document.getElementById("nama").value.trim(),
+                email: document.getElementById("email").value.trim(),
+                pesan: document.getElementById("pesan").value.trim()
+            };
+            try {
+                const response = await fetch("api/simpan_kontak.php", {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                if (!response.ok || !result.success) throw new Error(result.message || "Gagal menyimpan pesan.");
+                alert("Pesan berhasil disimpan ke database. WhatsApp akan dibuka.");
+                const nomorWhatsApp = "6281234567890"; // Ganti dengan nomor WhatsApp IKKF
+                const isiPesan = "Halo IKKF - Ikan Jagoan.\n\nNama: " + data.nama +
+                    "\nEmail: " + data.email + "\nPesan: " + data.pesan;
+                window.open("https://wa.me/" + nomorWhatsApp + "?text=" + encodeURIComponent(isiPesan), "_blank");
+                this.reset();
+            } catch (error) {
+                alert("Pesan belum berhasil disimpan: " + error.message);
+            }
+        });
+    </script>
+
+</body>
+</html>
+```

@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan Ikan - IKKF</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f5f0ff;
+            color: #333;
+        }
+
+        /* HEADER */
+        header {
+            background-color: #6a1b9a;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        header img {
+            width: 180px;
+            max-width: 100%;
+        }
+
+        header h2 {
+            color: white;
+        }
+
+        nav {
+            margin-top: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 12px;
+            display: inline-block;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            background-color: #9c4dcc;
+        }
+
+        hr {
+            border: none;
+            height: 4px;
+            background-color: #ce93d8;
+            margin: 0;
+        }
+
+        /* FORM PEMESANAN */
+        main {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .form-pesan {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px #00000020;
+        }
+
+        .form-pesan h2 {
+            text-align: center;
+            color: #6a1b9a;
+        }
+
+        .deskripsi {
+            text-align: center;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #6a1b9a;
+            box-shadow: 0 0 5px #ce93d8;
+        }
+
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 13px;
+            background-color: #6a1b9a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #8e24aa;
+        }
+
+        .kembali {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .kembali a {
+            color: #6a1b9a;
+            text-decoration: none;
+        }
+
+        .kembali a:hover {
+            text-decoration: underline;
+        }
+
+        /* FOOTER SEPERTI INDEX */
+        footer {
+            background-color: #6a1b9a;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 30px;
+        }
+
+        footer h3 {
+            color: white;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            margin: 8px 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        footer a {
+            color: #f3e5f5;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        footer a:hover {
+            color: #ffeb3b;
+            text-decoration: underline;
+        }
+
+        footer .copyright {
+            border-top: 1px solid #b388c7;
+            margin-top: 18px;
+            padding-top: 12px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 700px) {
+            main {
+                margin: 15px auto;
+                padding: 12px;
+            }
+
+            .form-pesan {
+                padding: 18px;
+            }
+
+            nav a {
+                padding: 8px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <img src="img/Purple IKKF Orbit Logo.png" alt="Logo IKKF">
+
+        <h2>FORMULIR PEMESANAN IKAN</h2>
+
+        <nav>
+            <a href="index.html">BERANDA</a>
+            <a href="tentang.html">TENTANG</a>
+            <a href="menu.html">MENU</a>
+            <a href="pesan.html">PESAN</a>
+            <a href="kontak.html">KONTAK</a>
+            <a href="ulasan.html">ULASAN</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <!-- KONTEN PEMESANAN -->
+    <main>
+        <div class="form-pesan">
+
+            <h2>Pesan Bibit Ikan</h2>
+
+            <p class="deskripsi">
+                Silakan isi formulir di bawah ini untuk memesan
+                bibit ikan IKKF.
+            </p>
+
+            <form id="formPesan">
+
+                <label for="nama">Nama Pemesan</label>
+                <input
+                    type="text"
+                    id="nama"
+                    required
+                    placeholder="Masukkan nama lengkap">
+
+                <label for="telepon">Nomor WhatsApp</label>
+                <input
+                    type="tel"
+                    id="telepon"
+                    required
+                    placeholder="Contoh: 081234567890">
+
+                <label for="ikan">Pilih Jenis Ikan</label>
+                <select id="ikan" required>
+                    <option value="">-- Pilih Ikan --</option>
+                    <option value="Bibit Mas Fresh - Rp500 / 1000 ekor">
+                        Bibit Mas Fresh - Rp500 / 1000 ekor
+                    </option>
+                    <option value="Bibit Patin Berkualitas - Rp500 / ekor">
+                        Bibit Patin - Rp500 / ekor
+                    </option>
+                    <option value="Bibit Lele Berkualitas - Rp500 / ekor">
+                        Bibit Lele - Rp500 / ekor
+                    </option>
+                </select>
+
+                <label for="jumlah">Jumlah Pesanan</label>
+                <input
+                    type="number"
+                    id="jumlah"
+                    min="1"
+                    required
+                    placeholder="Masukkan jumlah pesanan">
+
+                <label for="alamat">Alamat Pengiriman</label>
+                <textarea
+                    id="alamat"
+                    required
+                    placeholder="Masukkan alamat lengkap"></textarea>
+
+                <label for="catatan">Catatan Tambahan</label>
+                <textarea
+                    id="catatan"
+                    placeholder="Contoh: ukuran bibit atau jadwal pengiriman"></textarea>
+
+                <button type="submit">
+                    Kirim Pesanan via WhatsApp
+                </button>
+
+            </form>
+
+            <div class="kembali">
+                <a href="index.html">← Kembali ke Beranda</a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>IKKF - IKAN JAGOAN</h3>
+
+        <p>Butuh ikan? Hubungi IKKF!</p>
+        <p>Menyediakan bibit ikan mas, patin, dan lele berkualitas.</p>
+
+        <p>
+            <a href="index.html">Beranda</a> |
+            <a href="tentang.html">Tentang</a> |
+            <a href="menu.html">Menu</a> |
+            <a href="pesan.html">Pesan</a> |
+            <a href="kontak.html">Kontak</a>
+        </p>
+
+        <div class="copyright">
+            <p>&copy; 2026 IKKF - Ikan Jagoan. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT WHATSAPP -->
+    <script>
+        document.getElementById("formPesan").addEventListener("submit", async function(event) {
+            event.preventDefault();
+            const data = {
+                nama: document.getElementById("nama").value.trim(),
+                telepon: document.getElementById("telepon").value.trim(),
+                ikan: document.getElementById("ikan").value,
+                jumlah: document.getElementById("jumlah").value,
+                alamat: document.getElementById("alamat").value.trim(),
+                catatan: document.getElementById("catatan").value.trim()
+            };
+            try {
+                const response = await fetch("api/simpan_pesanan.php", {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                if (!response.ok || !result.success) throw new Error(result.message || "Gagal menyimpan pesanan.");
+                alert("Pesanan berhasil disimpan ke database. WhatsApp akan dibuka untuk menghubungi IKKF.");
+                const nomorAdmin = "6281234567890"; // Ganti dengan nomor WhatsApp admin IKKF
+                const isiPesan = "Halo IKKF, saya ingin memesan bibit ikan.\\n\\n" +
+                    "Nama: " + data.nama + "\\nNomor WhatsApp: " + data.telepon +
+                    "\\nJenis Ikan: " + data.ikan + "\\nJumlah Pesanan: " + data.jumlah +
+                    "\\nAlamat: " + data.alamat + "\\nCatatan: " + (data.catatan || "-");
+                window.open("https://wa.me/" + nomorAdmin + "?text=" + encodeURIComponent(isiPesan), "_blank");
+                this.reset();
+            } catch (error) {
+                alert("Pesanan belum berhasil disimpan: " + error.message);
+            }
+        });
+    </script>
+
+</body>
+</html>
+```

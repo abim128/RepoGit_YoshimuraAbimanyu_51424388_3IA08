@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rating dan Ulasan - IKKF</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f5f0ff;
+            color: #333;
+        }
+
+        header {
+            text-align: center;
+            background: #403d42;
+            color: white;
+            padding: 20px;
+        }
+
+        header img {
+            width: 250px;
+            max-width: 100%;
+        }
+
+        header h2 {
+            color: white;
+        }
+
+        nav {
+            margin-top: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            background: #9c4dcc;
+            border-radius: 5px;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .review-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px #00000020;
+        }
+
+        h2 {
+            color: #6a1b9a;
+            text-align: center;
+        }
+
+        .rating-summary {
+            background: #f5f0ff;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .average-number {
+            font-size: 35px;
+            font-weight: bold;
+            color: #6a1b9a;
+        }
+
+        .average-stars {
+            color: #f5a623;
+            font-size: 25px;
+        }
+
+        .review-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .review-form label {
+            font-weight: bold;
+        }
+
+        .review-form input,
+        .review-form textarea {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: Arial;
+            font-size: 14px;
+        }
+
+        .review-form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .rating-input {
+            display: flex;
+            gap: 5px;
+        }
+
+        .rating-input button {
+            background: none;
+            border: none;
+            color: #ccc;
+            font-size: 32px;
+            cursor: pointer;
+        }
+
+        .rating-input button.active {
+            color: #f5a623;
+        }
+
+        .submit-review {
+            background: #6a1b9a;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-review:hover {
+            background: #9c4dcc;
+        }
+
+        .review-item {
+            background: #f9f5ff;
+            border-left: 4px solid #6a1b9a;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .review-item h4 {
+            color: #6a1b9a;
+            margin: 0 0 8px;
+        }
+
+        .review-stars {
+            color: #f5a623;
+            margin-bottom: 8px;
+        }
+
+        .empty-review {
+            text-align: center;
+            color: #777;
+        }
+
+        footer {
+            background: #6a1b9a;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        @media(max-width: 600px) {
+            main {
+                padding: 15px;
+            }
+
+            .review-section {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <img src="img/Purple IKKF Orbit Logo.png" alt="Logo IKKF">
+
+    <h2>RATING DAN ULASAN PELANGGAN</h2>
+
+    <nav>
+        <a href="index.html">BERANDA</a> |
+        <a href="tentang.html">TENTANG</a> |
+        <a href="menu.html">MENU</a> |
+        <a href="pesan.html">PESAN</a> |
+        <a href="kontak.html">KONTAK</a> |
+        <a href="ulasan.html">ULASAN</a>
+    </nav>
+</header>
+
+<main>
+    <section class="review-section">
+
+        <h2>⭐ RATING DAN ULASAN</h2>
+
+        <p style="text-align:center">
+            Bagikan pengalaman kamu setelah berbelanja di IKKF.
+        </p>
+
+        <div class="rating-summary">
+            <div class="average-number" id="averageRating">0.0 / 5</div>
+
+            <div class="average-stars" id="averageStars">
+                ☆☆☆☆☆
+            </div>
+
+            <p>
+                <span id="totalReviews">0</span> ulasan pelanggan
+            </p>
+        </div>
+
+        <h3>Berikan Penilaian Kamu</h3>
+
+        <form class="review-form" id="reviewForm">
+
+            <label for="reviewName">Nama:</label>
+
+            <input
+                type="text"
+                id="reviewName"
+                placeholder="Masukkan nama kamu"
+                maxlength="40"
+                required
+            >
+
+            <label>Pilih Rating:</label>
+
+            <div class="rating-input">
+                <button type="button" class="star" data-rating="1">★</button>
+                <button type="button" class="star" data-rating="2">★</button>
+                <button type="button" class="star" data-rating="3">★</button>
+                <button type="button" class="star" data-rating="4">★</button>
+                <button type="button" class="star" data-rating="5">★</button>
+            </div>
+
+            <label for="reviewText">Ulasan:</label>
+
+            <textarea
+                id="reviewText"
+                placeholder="Tuliskan pengalaman kamu..."
+                maxlength="500"
+                required
+            ></textarea>
+
+            <button type="submit" class="submit-review">
+                Kirim Ulasan
+            </button>
+
+        </form>
+
+        <hr style="margin:30px 0; border:1px solid #eee">
+
+        <h3>Ulasan Pelanggan</h3>
+
+        <div id="reviewContainer"></div>
+
+    </section>
+</main>
+
+<footer>
+    <h3>IKKF - IKAN JAGOAN</h3>
+    <p>Menyediakan bibit ikan mas, patin, dan lele berkualitas.</p>
+    <p>&copy; 2026 IKKF. Semua Hak Dilindungi.</p>
+</footer>
+
+<script>
+    let selectedRating = 0;
+    let reviews = [];
+    const stars = document.querySelectorAll(".star");
+    const form = document.getElementById("reviewForm");
+
+    stars.forEach(function(button) {
+        button.addEventListener("click", function() {
+            selectedRating = Number(button.dataset.rating);
+            updateStars();
+        });
+    });
+
+    function updateStars() {
+        stars.forEach(function(button) {
+            button.classList.toggle("active", Number(button.dataset.rating) <= selectedRating);
+        });
+    }
+
+    async function loadReviews() {
+        try {
+            const response = await fetch("api/ulasan.php");
+            const result = await response.json();
+            if (!response.ok || !result.success) throw new Error("Gagal mengambil ulasan.");
+            reviews = result.reviews.map(function(row) {
+                return {name: row.nama, rating: Number(row.rating), text: row.komentar, date: row.tanggal};
+            });
+            displayReviews();
+        } catch (error) {
+            document.getElementById("reviewContainer").textContent = "Ulasan gagal dimuat. Pastikan Apache dan MySQL aktif.";
+        }
+    }
+
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+        const name = document.getElementById("reviewName").value.trim();
+        const comment = document.getElementById("reviewText").value.trim();
+        if (!name || !comment || selectedRating === 0) {
+            alert("Lengkapi nama, rating, dan ulasan terlebih dahulu!");
+            return;
+        }
+        try {
+            const response = await fetch("api/ulasan.php", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({nama: name, rating: selectedRating, komentar: comment})
+            });
+            const result = await response.json();
+            if (!response.ok || !result.success) throw new Error(result.message || "Gagal menyimpan ulasan.");
+            form.reset();
+            selectedRating = 0;
+            updateStars();
+            await loadReviews();
+            alert("Terima kasih! Ulasan berhasil disimpan ke database.");
+        } catch (error) {
+            alert("Ulasan gagal disimpan: " + error.message);
+        }
+    });
+
+    function displayReviews() {
+        const container = document.getElementById("reviewContainer");
+        container.innerHTML = "";
+        if (reviews.length === 0) {
+            const empty = document.createElement("p");
+            empty.className = "empty-review";
+            empty.textContent = "Belum ada ulasan pelanggan.";
+            container.appendChild(empty);
+        }
+        reviews.forEach(function(review) {
+            const item = document.createElement("div");
+            item.className = "review-item";
+            const name = document.createElement("h4");
+            name.textContent = review.name;
+            const rating = document.createElement("div");
+            rating.className = "review-stars";
+            rating.textContent = "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
+            const date = document.createElement("small");
+            date.textContent = review.date || "";
+            const comment = document.createElement("p");
+            comment.textContent = review.text;
+            item.append(name, rating, date, comment);
+            container.appendChild(item);
+        });
+        updateSummary();
+    }
+
+    function updateSummary() {
+        const total = reviews.length;
+        const average = total === 0 ? 0 : reviews.reduce((sum, review) => sum + review.rating, 0) / total;
+        document.getElementById("averageRating").textContent = average.toFixed(1) + " / 5";
+        document.getElementById("averageStars").textContent = "★".repeat(Math.round(average)) + "☆".repeat(5 - Math.round(average));
+        document.getElementById("totalReviews").textContent = total;
+    }
+    loadReviews();
+</script>
+
+</body>
+</html>
